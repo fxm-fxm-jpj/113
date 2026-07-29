@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="我的工作台">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>我的工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<nav class="sidebar" id="sidebar">
+<div class="side-hdr"><span style="font-size:22px">🌿</span><span>我的工作台</span></div>
+<ul class="nav" id="navList">
+<li class="on" data-p="daily" onclick="go('daily',this)"><span class="ic"></span>每日计划</li>
+<li data-p="exercise" onclick="go('exercise',this)"><span class="ic">🏃</span>运动锻炼</li>
+<li data-p="english" onclick="go('english',this)"><span class="ic"></span>英语学习</li>
+<li data-p="reading" onclick="go('reading',this)"><span class="ic"></span>读书记录</li>
+<li data-p="treehole" onclick="go('treehole',this)"><span class="ic"></span>树洞</li>
+</ul>
+</nav>
+<div class="main">
+<div class="topbar">
+<span class="top-t" id="topT">每日计划</span>
+</div>
+<div class="content" id="cArea">
+
+<!-- 每日计划 -->
+<div class="page on" id="p-daily">
+<div class="sbar" id="sbar">
+<div class="sitem"><div class="sname">上证指数</div><div class="sval" id="sSH">--</div><div class="schg" id="sSHc">--</div></div>
+<div class="sitem"><div class="sname">深证成指</div><div class="sval" id="sSZ">--</div><div class="schg" id="sSZc">--</div></div>
+<div class="sitem"><div class="sname">创业板指</div><div class="sval" id="sCY">--</div><div class="schg" id="sCYc">--</div></div>
+</div>
+<div class="card">
+<div class="ct">📝 今日待办</div>
+<ul class="tlist" id="tList"></ul>
+<div class="atrow"><input class="atinp" id="newT" placeholder="添加新任务..." onkeydown="if(event.key==='Enter')addT()"><button class="atbtn" onclick="addT()">添加</button></div>
+</div>
+</div>
+
+<!-- 运动锻炼 -->
+<div class="page" id="p-exercise">
+<!-- 日历 -->
+<div class="card">
+<div class="ct">📅 运动日历</div>
+<div class="cal-hdr">
+<button class="cal-nav" onclick="calNav(-1)">◀</button>
+<span class="cal-title" id="calTitle"></span>
+<button class="cal-nav" onclick="calNav(1)">▶</button>
+</div>
+<div class="cal-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+<div class="cal-grid" id="calGrid"></div>
+</div>
+<!-- 体重 -->
+<div class="card">
+<div class="ct">⚖️ 体重记录</div>
+<div class="wrow"><input type="date" id="wDate" style="flex:1"><input type="number" id="wInp" placeholder="体重 (kg)" step="0.1" min="30" max="200" style="flex:1"><button onclick="addW()">记录</button></div>
+<div class="chbox"><canvas id="wChart"></canvas></div>
+</div>
+<!-- 运动 -->
+<div class="card">
+<div class="ct">🏋️ 运动记录</div>
+<div class="ef">
+<input type="date" id="exDate">
+<select id="exType"><option>跑步</option><option>游泳</option><option>瑜伽</option><option>骑行</option><option>力量训练</option><option>有氧操</option><option>篮球</option><option>羽毛球</option><option>跳绳</option><option>其他</option></select>
+<input type="number" id="exDur" placeholder="运动时长 (分钟)" min="1">
+<button onclick="addEx()">记录运动</button>
+</div>
+<ul class="elist" id="exList" style="margin-top:16px"></ul>
+</div>
+</div>
+
+<!-- 英语学习 -->
+<div class="page" id="p-english">
+<div class="card">
+<div class="ct" style="justify-content:space-between"><span>📖 今日口语</span><button class="refbtn" onclick="refEn()">换一批 🔄</button></div>
+<ul class="elist2" id="enList"></ul>
+</div>
+</div>
+
+<!-- 读书记录 -->
+<div class="page" id="p-reading">
+<div class="card">
+<div class="ct"> 读书笔记</div>
+<div class="msel">
+<button onclick="chMo(-1)"></button>
+<span class="mlbl" id="rMoLbl"></span>
+<button onclick="chMo(1)">▶</button>
+</div>
+<ul class="blist" id="bkList"></ul>
+<div class="abf">
+<input id="bkTitle" placeholder="书名" oninput="onBookInput()">
+<input id="bkAuthor" placeholder="作者">
+<input id="bkTheme" placeholder="主题/分类">
+<textarea id="bkContent" placeholder="中心内容/读书笔记"></textarea>
+<button onclick="addBk()">添加书籍</button>
+</div>
+</div>
+</div>
+
+<!-- 树洞 -->
+<div class="page" id="p-treehole">
+<div class="card">
+<div class="ct"> 树洞</div>
+<div class="thinp">
+<textarea class="thta" id="thText" placeholder="在这里写下你的心事..."></textarea>
+<div class="thact">
+<label class="thup">📷 添加图片<input type="file" accept="image/*" multiple id="thFile" onchange="onThImg(event)" style="display:none"></label>
+<button class="thsub" onclick="saveTh()">发布</button>
+</div>
+<div class="thimgs" id="thImgs"></div>
+</div>
+<ul class="thlist" id="thList"></ul>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<!-- 体重弹窗 -->
+<div class="modal-overlay" id="wModal" onclick="closeWModal(event)">
+<div class="modal-box">
+<div class="modal-title">记录体重</div>
+<div class="modal-date" id="wModalDate"></div>
+<input type="number" class="modal-input" id="wModalInp" placeholder="体重 (kg)" step="0.1" min="30" max="200">
+<div class="modal-btns">
+<button class="modal-cancel" onclick="closeWModal()">取消</button>
+<button class="modal-confirm" onclick="confirmWModal()">确认</button>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
